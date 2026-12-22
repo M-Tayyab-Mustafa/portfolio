@@ -3,6 +3,7 @@ import 'package:portfolio/core/constants/firestore_names.dart';
 import 'package:portfolio/core/constants/portfolio_local_content.dart';
 import 'package:portfolio/core/utils/model_normalizer.dart';
 import 'package:portfolio/data/models/portfolio_models.dart';
+import 'package:portfolio/data/repositories/bundled_projects.dart';
 import 'package:portfolio/domain/repositories/portfolio_repository.dart';
 
 class FirestorePortfolioRepository implements PortfolioRepository {
@@ -81,13 +82,7 @@ class FirestorePortfolioRepository implements PortfolioRepository {
       PortfolioCollection.projects,
       PortfolioProject.fromMap,
       (model) => model.toMap(),
-    ).map(
-      (models) => ModelNormalizer.enabledAndOrdered(
-        models,
-        enabled: (model) => model.enabled,
-        order: (model) => model.order,
-      ),
-    );
+    ).map(mergeProjects);
   }
 
   @override
